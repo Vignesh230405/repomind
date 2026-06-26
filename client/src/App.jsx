@@ -6,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import LandingPage    from './pages/LandingPage';
 import LoginPage      from './pages/LoginPage';
 import DashboardPage  from './pages/DashboardPage';
+import ChatPage from './pages/ChatPage';
 
 export default function App() {
   const { setUser, setLoading } = useAuthStore();
@@ -25,10 +26,9 @@ export default function App() {
         <Route path="/dashboard" element={
           <ProtectedRoute><DashboardPage /></ProtectedRoute>
         } />
-        {/* Day 9: chat route placeholder */}
         <Route path="/chat/:repoId" element={
-          <ProtectedRoute><DashboardPage /></ProtectedRoute>
-        } />
+  <ProtectedRoute><ChatPage /></ProtectedRoute>
+} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

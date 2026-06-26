@@ -35,7 +35,7 @@ const queryRepo = async (repoOwner, repoName, question, onToken) => {
 
   // STEP 2 — Find the most similar chunks in ChromaDB
   console.log('[RAG] Querying ChromaDB...');
-  const results = await queryCollection(repoOwner, repoName, questionEmbedding, 20);
+  const results = await queryCollection(repoOwner, repoName, questionEmbedding, 5);
 
   if (!results.ids?.[0]?.length) {
     throw new Error('No relevant code found. Make sure the repo is indexed first.');
@@ -61,7 +61,7 @@ const queryRepo = async (repoOwner, repoName, question, onToken) => {
       `Lines: ${meta.startLine}-${meta.endLine}`,
       `Similarity: ${(1 - chunk.distance).toFixed(3)}`,
       '',
-      chunk.document,
+      chunk.document.slice(0, 500), // limit each chunk to 500 chars
       '',
     ].join('\n');
   }).join('\n');
